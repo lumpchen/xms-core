@@ -265,7 +265,7 @@ pub struct EditSession {
 /// The Chinese font bundled with the app: LXGW WenKai Lite (SIL Open Font Licence, see `assets/fonts`). The
 /// engine only embeds fonts that declare an open licence; the standard fonts cannot draw Chinese.
 #[cfg(feature = "pdf-edit")]
-static CJK_FONT: &[u8] = include_bytes!("../../../assets/fonts/LXGWWenKaiLite-Regular.ttf");
+static CJK_FONT: &[u8] = include_bytes!("../assets/fonts/LXGWWenKaiLite-Regular.ttf");
 
 /// Whether `text` holds characters (Chinese, Japanese, Korean, full-width forms...) the standard fonts lack.
 fn needs_cjk(text: &str) -> bool {

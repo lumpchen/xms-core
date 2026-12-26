@@ -46,6 +46,10 @@ cargo test                               # unit + integration tests (tests/ fixt
 
 OCR models (`PaddleOCR`) are not shipped in this repository; set `XMS_PADDLE_DIR` to a directory with `det.onnx`, `cls.onnx`, `rec.onnx` and `keys.txt` (or `XMS_TESSERACT` for the Tesseract fallback) to run OCR tests.
 
+## Bundled assets
+
+- `assets/fonts/LXGWWenKaiLite-Regular.ttf` — CJK fallback font embedded into `pdf_edit` (SIL OFL, see `OFL-LXGWWenKaiLite.txt`).
+
 ## License
 
 MIT
