@@ -114,6 +114,12 @@ impl Library {
     /// Chinese queries work without a tokenizer. Short terms (<3 chars) use a
     /// slower LIKE scan.
     pub fn search(&self, q: &SearchQuery) -> Result<Vec<SearchHit>> {
+        self.search_in_source(q, None)
+    }
+
+    /// Same as [`Library::search`], optionally restricted to the documents of one source
+    /// (for example one managed collection in xms-server). Keeps `SearchQuery` backwards compatible.
+    pub fn search_in_source(&self, q: &SearchQuery, source_id: Option<i64>) -> Result<Vec<SearchHit>> {
         let terms: Vec<&str> = q.text.split_whitespace().collect();
         let use_fts = !terms.is_empty() && terms.iter().all(|t| t.chars().count() >= MIN_FTS_CHARS);
 
@@ -154,6 +160,10 @@ impl Library {
         }
 
         wheres.push(VISIBLE.to_string());
+        if let Some(sid) = source_id {
+            wheres.push("d.source_id = ?".into());
+            params.push(Value::Integer(sid));
+        }
         match q.scope.as_deref() {
             Some("added") => {
                 wheres.push(format!("d.id IN (SELECT id FROM documents ORDER BY id DESC LIMIT {RECENT_LIMIT})"));

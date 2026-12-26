@@ -396,6 +396,12 @@ impl Library {
         Ok(self.conn.query_row(&sql, [], |r| r.get(0))?)
     }
 
+    /// Number of visible documents collected from one source.
+    pub fn count_documents_in_source(&self, source_id: i64) -> Result<i64> {
+        let sql = format!("SELECT COUNT(*) FROM documents d WHERE {VISIBLE} AND d.source_id = ?1");
+        Ok(self.conn.query_row(&sql, [source_id], |r| r.get(0))?)
+    }
+
     /// Cached first-page thumbnail (PNG), if one could be generated for this file type.
     pub fn get_thumbnail(&self, id: i64) -> Result<Option<Vec<u8>>> {
         Ok(self
