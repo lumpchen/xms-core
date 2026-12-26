@@ -30,9 +30,12 @@ Enable the features you need:
 
 ### Patches and `craft/`
 
-Rendering/editing is built on storytold's Rust libraries pinned by commit. The local patched copies live in [`craft/`](craft) (only the crates actually referenced are committed, see `.gitignore`).
+Rendering/editing is built on storytold's Rust libraries pinned by commit. The local patched copies live in [`craft/`](craft) (only the crates actually referenced are committed, see `.gitignore`):
 
-Cargo ignores `[patch]` sections in dependency manifests, so every consumer workspace (xms-app, xms-server) keeps its own copy of `craft/` and the same `[patch.crates-io]` / `[patch."https://github.com/storytold/deckcraft"]` blocks in its root `Cargo.toml`. They are also present here so this repository can be built and tested on its own.
+- `craft/deckcraft-xms` — DeckCraft with the xms render-port changes; referenced as path dependencies (`craft/deckcraft-xms/crates/*`) directly from this crate's `Cargo.toml`.
+- `craft/craft-libs-xms` — the patched craft-libs crates that `deckcraft-xms` depends on by relative path.
+
+The remaining entries in `[patch.crates-io]` (hayro / vello / kurbo / krilla / linesweeper → craft-libs git rev) patch crates.io dependencies of `craft-pdf` / `wordcraft-pdf` / `deckcraft-pdf`. Cargo only honours `[patch]` from a workspace root, so consumers (`xms-app`, `xms-server`) keep the same small `[patch.crates-io]` block in their root `Cargo.toml` (no local `craft/` copy is needed there). Keep these pins in sync with this file when bumping them.
 
 ## Build and test
 

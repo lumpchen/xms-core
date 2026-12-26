@@ -48,14 +48,14 @@ wordcraft-layout = { git = "https://github.com/storytold/wordcraft", rev = "700c
 wordcraft-fonts = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825", optional = true }
 wordcraft-pdf = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825", optional = true }
 wordcraft-render = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825", optional = true }
-deckcraft-model = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
-deckcraft-pptx = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
-deckcraft-fonts = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
-deckcraft-pdf = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
-deckcraft-render = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
-deckcraft-text = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
-deckcraft-anim = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
-deckcraft-color = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5", optional = true }
+deckcraft-model = { path = "craft/deckcraft-xms/crates/model", optional = true }
+deckcraft-pptx = { path = "craft/deckcraft-xms/crates/pptx", optional = true }
+deckcraft-fonts = { path = "craft/deckcraft-xms/crates/fonts", optional = true }
+deckcraft-pdf = { path = "craft/deckcraft-xms/crates/pdf", optional = true }
+deckcraft-render = { path = "craft/deckcraft-xms/crates/render", optional = true }
+deckcraft-text = { path = "craft/deckcraft-xms/crates/text", optional = true }
+deckcraft-anim = { path = "craft/deckcraft-xms/crates/anim", optional = true }
+deckcraft-color = { path = "craft/deckcraft-xms/crates/color", optional = true }
 gridcraft-engine = { git = "https://github.com/storytold/gridcraft", rev = "4d18aaad118ae21aee25f0e5a964af09d77e3bf9", optional = true }
 png = { version = "0.17", optional = true }
 kurbo = { version = "0.13", optional = true }
@@ -68,7 +68,7 @@ tempfile = "3"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 
 [features]
-# Pure-Rust, offline slide rendering built from the DeckCraft source crates.
+# Pure-Rust, offline slide rendering built from the patched DeckCraft source crates in craft/deckcraft-xms.
 pptx-preview = ["dep:deckcraft-pptx", "dep:deckcraft-render", "dep:deckcraft-model", "dep:deckcraft-fonts", "dep:deckcraft-pdf", "dep:deckcraft-text", "dep:deckcraft-anim", "dep:deckcraft-color", "dep:kurbo", "dep:image"]
 # Pure-Rust PDF page rendering (hayro via craft-libs).
 pdf-preview = ["dep:craft-pdf", "dep:png"]
@@ -87,8 +87,8 @@ llm = ["dep:llama-cpp-2"]
 paddle-ocr = ["dep:ort", "dep:image"]
 
 # ---- third-party patches (only honoured when xms-core is the workspace root; consumers keep
-# the same [patch] blocks in their own root Cargo.toml, because Cargo ignores patches from
-# dependency manifests) ----
+# the same [patch.crates-io] entries in their own root Cargo.toml, because Cargo ignores patches
+# from dependency manifests; no craft/ copy is needed in consumers) ----
 
 # craft-pdf's reader/rasteriser need the patched hayro trees vendored in craft-libs
 # (Cargo ignores dependency-local patches, so they are repeated here). Same rev as craft-pdf.
@@ -106,16 +106,3 @@ kurbo = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744
 krilla = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
 linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
 
-# --- xms render port ---
-# DeckCraft with the xms render changes (branch xms-render-port, on top of 0bc288e), kept inside this folder
-# (craft/deckcraft-xms) so xms-core builds from a copy of this folder alone.
-[patch."https://github.com/storytold/deckcraft"]
-deckcraft-anim = { path = "craft/deckcraft-xms/crates/anim" }
-deckcraft-color = { path = "craft/deckcraft-xms/crates/color" }
-deckcraft-fonts = { path = "craft/deckcraft-xms/crates/fonts" }
-deckcraft-geom = { path = "craft/deckcraft-xms/crates/geom" }
-deckcraft-model = { path = "craft/deckcraft-xms/crates/model" }
-deckcraft-pdf = { path = "craft/deckcraft-xms/crates/pdf" }
-deckcraft-pptx = { path = "craft/deckcraft-xms/crates/pptx" }
-deckcraft-render = { path = "craft/deckcraft-xms/crates/render" }
-deckcraft-text = { path = "craft/deckcraft-xms/crates/text" }
