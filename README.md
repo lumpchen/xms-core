@@ -32,7 +32,7 @@ Enable the features you need:
 
 Rendering/editing is built on storytold's Rust libraries pinned by commit. The local patched copies live in [`craft/`](craft) (only the crates actually referenced are committed, see `.gitignore`):
 
-- `src/search.rs`: `Library::search_in_source(q, source_id)` optionally limits results to one source folder; `Library::count_documents_in_source(source_id)` counts its documents.
+- `src/search.rs`: `Library::search_in_source(q, source_id)` optionally limits results to one source folder; `Library::count_documents_in_source(source_id)` counts its documents; `Library::get_document_by_path(path)` looks up a document by its stored path.
 - `craft/deckcraft-xms` — DeckCraft with the xms render-port changes; referenced as path dependencies (`craft/deckcraft-xms/crates/*`) directly from this crate's `Cargo.toml`.
 - `craft/craft-libs-xms` — the patched craft-libs crates that `deckcraft-xms` depends on by relative path.
 

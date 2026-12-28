@@ -339,6 +339,19 @@ impl Library {
         Ok(())
     }
 
+    /// Look up a visible document by its stored path (exact match).
+    pub fn get_document_by_path(&self, path: &str) -> Result<Option<Document>> {
+        let sql = format!("SELECT {DOC_COLS} FROM documents d WHERE d.path = ?1 AND {VISIBLE}");
+        let doc: Option<Document> = self.conn.query_row(&sql, [path], row_to_doc).optional()?;
+        match doc {
+            Some(mut d) => {
+                d.tags = self.doc_tags(d.id)?;
+                Ok(Some(d))
+            }
+            None => Ok(None),
+        }
+    }
+
     pub fn get_document(&self, id: i64) -> Result<Option<Document>> {
         let sql = format!("SELECT {DOC_COLS} FROM documents d WHERE d.id = ?1");
         let doc = self.conn.query_row(&sql, [id], row_to_doc).optional()?;
