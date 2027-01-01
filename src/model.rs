@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 /// Extensions collected by default when a source does not specify its own list.
 pub const DEFAULT_EXTENSIONS: &[&str] = &[
     "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "txt", "md", "csv",
-    "log", "json", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp",
+    "log", "json", "html", "htm", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp",
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

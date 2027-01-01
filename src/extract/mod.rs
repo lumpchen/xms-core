@@ -2,6 +2,7 @@ pub mod ocr;
 #[cfg(feature = "paddle-ocr")]
 pub mod paddle;
 mod craft;
+mod html;
 mod office;
 
 use std::path::Path;
@@ -31,6 +32,7 @@ pub fn extract(path: &Path, ext: &str, ocr: &OcrConfig) -> Result<Extracted> {
             status: "ok",
             ..Default::default()
         },
+        "html" | "htm" => html::extract(&decode_text(&std::fs::read(path)?)),
         "docx" | "xlsx" | "pptx" => ok(office::extract_ooxml(path, ext)?),
         "odt" | "ods" | "odp" => ok(office::extract_odf(path)?),
         "pdf" => extract_pdf(path, ocr),
